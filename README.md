@@ -118,6 +118,7 @@ Follow these steps to install all required tools and to set up your environment 
 ```bash
 git clone https://github.com/Bioinf42/pacbio-hifi-metagenome-assembly.git
 cd pbHiFi_metagenome_build
+mkdir -r raw_data reference
 ```
 
 2. **Make the scripts executable**
