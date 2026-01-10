@@ -155,6 +155,7 @@ An example input file `bc2057.hifi_reads.fastq.gz`.
 ---
 ## Usage
 **Run the repository**
+
 Stay in the base directory `pbHiFi_metagenome_build/`, run the two scripts in the order below:
 
 Script 1 `scripts/longQC_pipe.sh`
