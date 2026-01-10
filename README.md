@@ -1,4 +1,4 @@
-# pacbio-hifi-metagenome-assembly
+# pbHiFi_metagenome_build tutorial
 
 ---
 ## Overview
@@ -116,7 +116,7 @@ Follow these steps to install all required tools and to set up your environment 
 1. **Clone the repository**
     
 ```bash
-https://github.com/Bioinf42/pacbio_hifi_metagenome_assembly.git
+git https://github.com/Bioinf42/pbHiFi_metagenome_build.git
 cd pbHiFi_metagenome_build
 mkdir -r raw_data reference
 ```
