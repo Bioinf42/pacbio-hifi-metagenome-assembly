@@ -158,23 +158,23 @@ An example input file `bc2057.hifi_reads.fastq.gz`.
 
 ---
 ## Usage
-**Run the repository**
+- **Run the repository**
 
-- Stay in the base directory `pbHiFi_metagenome_build/`, run the two scripts in the order below:
+Stay in the base directory `pbHiFi_metagenome_build/`, run the two scripts in the order below:
 
-**Script 1** `scripts/longQC_pipe.sh`
+- **Script 1** `scripts/longQC_pipe.sh`
 
-- Uses Docker Compose to downlaod and run the prebuild LongQC container `cymbopogon/longqc`. It then performs read-level quality control on the input HiFi FASTQ files. To run:
+Uses Docker Compose to downlaod and run the prebuild LongQC container `cymbopogon/longqc`. It then performs read-level quality control on the input HiFi FASTQ files. To run:
 
 ```bash
 bash scripts/longQC_pipe.sh
 ```
 
-**Script 2** `scripts/pbHiFi_metagenome_build_pipe.sh`
+- **Script 2** `scripts/pbHiFi_metagenome_build_pipe.sh`
 
-- The script runs the main pipeline in the its custom container. It downloads the Barley reference genome and using minimap2 and samtools aligns the reads to remove host sequence contamination. MetaMDBG is then used to assemble the metagenomic contigs. 
+The script runs the main pipeline in the its custom container. It downloads the Barley reference genome and using minimap2 and samtools aligns the reads to remove host sequence contamination. MetaMDBG is then used to assemble the metagenomic contigs. 
 
-- The number of threads is set to 12, these can be changed by going into the script and altering:
+The number of threads is set to 12, these can be changed by going into the script and altering:
 
 THREADS="${THREADS:-12}"
 
