@@ -116,7 +116,7 @@ Follow these steps to install all required tools and to set up your environment 
 1. **Clone the repository**
     
 ```bash
-git https://github.com/Bioinf42/pbHiFi_metagenome_build.git
+git clone https://github.com/Bioinf42/pbHiFi_metagenome_build.git
 cd pbHiFi_metagenome_build
 mkdir -r raw_data reference
 ```
