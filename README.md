@@ -116,7 +116,7 @@ Follow these steps to install all required tools and to set up your environment 
 1. **Clone the repository**
     
 ```bash
-git clone https://github.com/Bioinf42/V3_T2T_R108_nodule_transcriptome.git
+git clone https://github.com/Bioinf42/pacbio-hifi-metagenome-assembly.git
 cd pbHiFi_metagenome_build
 ```
 
@@ -151,6 +151,7 @@ The pipeline was designed to handle input data that fits these requirements:
 
 An example input file `bc2057.hifi_reads.fastq.gz`.
 
+---
 ## Usage
 **Run the repository**
 Stay in the base directory `pbHiFi_metagenome_build/`, run the two scripts in the order below:
@@ -179,12 +180,18 @@ Run the pipeline:
 docker compose run --rm -u "$(id -u)":"$(id -g)" pipeline scripts/pbHiFi_metagenome_build_pipe.sh
 ```
 
+---
 ## Outputs 
 
 There will be 5 output folder in the results directory produced for a successful run. 
 
+1_long_qc: LongQC report for each input FASTQ, with one subfolder per sample. Summary plots and tables of read length distribution and quality.
+2_minimap2_index: The minimap2 index built form the concatenated barley reference genome, containing ref.mmi.
+3_bam_out: Host-mapping outputs for each sample containing `_sorted.bam` `_sorted.bam.csi` and `_flagstat.txt` containing mapping summary stats. 
+4_raw_no_host: Contains host depleted reads for each sample, `_nohost.fastq.gz`.
+5_meta_assemble_contigs: metaMDBG assembly outputs, one subfolder per sample. This contains the assembled metagenomic contigs.
 
-
+---
 ## License
 
 - **Code**: MIT License © 2025 <Matthew Jolly>. See `LICENSE`.
@@ -194,7 +201,7 @@ There will be 5 output folder in the results directory produced for a successful
 ## Citation
 
 **This repository**
-- Matthew Jolly (Gifford Lab, University of Warwick). *Medicago truncatula V3 T2T R108 nodule transcriptome: tutorial & pipeline*. GitHub, `v0.1.0` (2025)
+- Matthew Jolly (Gifford Lab, University of Warwick). *pacbio-hifi-metagenome-assembly, barley too endosphere*
 
 
 **Software**
@@ -202,4 +209,3 @@ There will be 5 output folder in the results directory produced for a successful
 - `minimap2-2.30` : Heng Li, Minimap2: pairwise alignment for nucleotide sequences, Bioinformatics, Volume 34, Issue 18, September 2018, Pages 3094–3100, https://doi.org/10.1093/bioinformatics/bty191
 - `samtools-1.23` : Li H, Handsaker B, Wysoker A, et al. The Sequence Alignment/Map format and SAMtools. Bioinformatics. 2009;25(16):2078-2079. doi:10.1093/bioinformatics/btp352
 - `metaMDBG-1.2` : Benoit, G., Raguideau, S., James, R. et al. High-quality metagenome assembly from long accurate reads with metaMDBG. Nat Biotechnol 42, 1378–1383 (2024). https://doi.org/10.1038/s41587-023-01983-6
-
