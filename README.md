@@ -43,9 +43,13 @@ This pipeline processes PacBio HiFi long-read metagenomic DNA data. It runs read
 ---
 ### Repository Contents
 - docker-compose.yml: Defines the two services used in the workflow (longqc and pipeline) and mounts input/output folders.
+  
 - Dockerfile: Builds the custom pipeline image (installs tools via micromamba/conda from env.yaml).
+  
 - env.yaml: Conda environment recipe (pinned tools used by the pipeline container).
+  
 - scripts/longQC_pipe.sh: Host-run script that loops over FASTQs and runs LongQC via Docker (writes QC output to results/1_long_qc/).
+  
 - scripts/pbHiFi_metagenome_build_pipe.sh: Main end-to-end pipeline script (downloads barley reference, builds minimap2 index, maps reads, extracts host-depleted reads, assembles contigs with metaMDBG).
 
 ---
@@ -160,7 +164,7 @@ An example input file `bc2057.hifi_reads.fastq.gz`.
 
 **Script 1** `scripts/longQC_pipe.sh`
 
-Uses Docker Compose to downlaod and run the prebuild LongQC container `cymbopogon/longqc`. It then performs read-level quality control on the input HiFi FASTQ files. To run:
+- Uses Docker Compose to downlaod and run the prebuild LongQC container `cymbopogon/longqc`. It then performs read-level quality control on the input HiFi FASTQ files. To run:
 
 ```bash
 bash scripts/longQC_pipe.sh
