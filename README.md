@@ -159,6 +159,7 @@ An example input file `bc2057.hifi_reads.fastq.gz`.
 Stay in the base directory `pbHiFi_metagenome_build/`, run the two scripts in the order below:
 
 Script 1 `scripts/longQC_pipe.sh`
+
 Uses Docker Compose to downlaod and run the prebuild LongQC container `cymbopogon/longqc`. It then performs read-level quality control on the input HiFi FASTQ files. To run:
 
 ```bash
@@ -188,9 +189,13 @@ docker compose run --rm -u "$(id -u)":"$(id -g)" pipeline scripts/pbHiFi_metagen
 There will be 5 output folder in the results directory produced for a successful run. 
 
 **1_long_qc**: LongQC report for each input FASTQ, with one subfolder per sample. Summary plots and tables of read length distribution and quality.
+
 **2_minimap2_index**: The minimap2 index built form the concatenated barley reference genome, containing ref.mmi.
+
 **3_bam_out**: Host-mapping outputs for each sample containing `_sorted.bam` `_sorted.bam.csi` and `_flagstat.txt` containing mapping summary stats. 
+
 **4_raw_no_host**: Contains host depleted reads for each sample, `_nohost.fastq.gz`.
+
 **5_meta_assemble_contigs**: metaMDBG assembly outputs, one subfolder per sample. This contains the assembled metagenomic contigs.
 
 ---
