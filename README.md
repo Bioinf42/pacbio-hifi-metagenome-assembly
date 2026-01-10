@@ -185,11 +185,11 @@ docker compose run --rm -u "$(id -u)":"$(id -g)" pipeline scripts/pbHiFi_metagen
 
 There will be 5 output folder in the results directory produced for a successful run. 
 
-1_long_qc: LongQC report for each input FASTQ, with one subfolder per sample. Summary plots and tables of read length distribution and quality.
-2_minimap2_index: The minimap2 index built form the concatenated barley reference genome, containing ref.mmi.
-3_bam_out: Host-mapping outputs for each sample containing `_sorted.bam` `_sorted.bam.csi` and `_flagstat.txt` containing mapping summary stats. 
-4_raw_no_host: Contains host depleted reads for each sample, `_nohost.fastq.gz`.
-5_meta_assemble_contigs: metaMDBG assembly outputs, one subfolder per sample. This contains the assembled metagenomic contigs.
+**1_long_qc**: LongQC report for each input FASTQ, with one subfolder per sample. Summary plots and tables of read length distribution and quality.
+**2_minimap2_index**: The minimap2 index built form the concatenated barley reference genome, containing ref.mmi.
+**3_bam_out**: Host-mapping outputs for each sample containing `_sorted.bam` `_sorted.bam.csi` and `_flagstat.txt` containing mapping summary stats. 
+**4_raw_no_host**: Contains host depleted reads for each sample, `_nohost.fastq.gz`.
+**5_meta_assemble_contigs**: metaMDBG assembly outputs, one subfolder per sample. This contains the assembled metagenomic contigs.
 
 ---
 ## License
@@ -198,6 +198,7 @@ There will be 5 output folder in the results directory produced for a successful
 - **Text/docs/figures in this repo**: Creative Commons Attribution 4.0 International (**CC BY 4.0**).
 - **Third-party tools and external genomes/annotations/data** remain under their own licenses/terms; follow the providers’ terms.
 
+---
 ## Citation
 
 **This repository**
