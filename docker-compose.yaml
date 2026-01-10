@@ -1,0 +1,14 @@
+services:
+  longqc:
+    image: cymbopogon/longqc:latest
+    volumes:
+      - ./raw_data:/input:ro
+      - ./results/1_long_qc:/output
+
+  pipeline:
+    build: .
+    volumes:
+      - .:/work
+    working_dir: /work
+
+
